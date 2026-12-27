@@ -1,0 +1,156 @@
+/* Minifray site. The app's look (docs/UI_STYLE.md in the game repo): neutral dark, one amber
+   accent, the platform font, flat surfaces, sentence case. */
+:root {
+  --bg: #0F1115; --bg-raised: #15181D; --surface: #1B1E24; --surface-high: #262A32;
+  --line: #2E333C; --line-strong: #454C58;
+  --text: #F3F4F6; --muted: #A0A7B2; --faint: #6B7280;
+  --accent: #FFB648; --accent-deep: #E59A22; --on-accent: #1C1405;
+  --fire: #F08040; --frost: #8FD3F4; --storm: #F2D14B; --nature: #8BDB5A; --stone: #C9B48E; --shadow: #B08CF0;
+  --pad: 20px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); line-height: 1.1; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 6px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--surface-high); color: var(--text); padding: 10px 14px; border-radius: 12px; text-decoration: none; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* brand row */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--surface-high); color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: block; }
+
+/* the primary action */
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 14px;
+  background: var(--accent); color: var(--on-accent); font: 650 17px/1.2 var(--font); text-decoration: none; letter-spacing: -.005em;
+  transition: transform .07s var(--ease), background-color .15s var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.cta:hover { background: #FFC266; }
+.cta:active { transform: scale(.98); background: var(--accent-deep); }
+.cta svg { width: 22px; height: 22px; flex: none; }
+.cta-note { color: var(--muted); font-size: 13px; }
+
+/* element colours: the chip's dot (--elc), the hero card's tint (--tint, also painted by its
+   canvas: site.js reads it) and the glow behind the card */
+[data-el="fire"] { --elc: var(--fire); --tint: #281D1A; --glow: rgba(240, 128, 64, .34); }
+[data-el="frost"] { --elc: var(--frost); --tint: #1B242B; --glow: rgba(143, 211, 244, .26); }
+[data-el="storm"] { --elc: var(--storm); --tint: #23221A; --glow: rgba(242, 209, 75, .24); }
+[data-el="nature"] { --elc: var(--nature); --tint: #1A231B; --glow: rgba(139, 219, 90, .22); }
+[data-el="stone"] { --elc: var(--stone); --tint: #232221; --glow: rgba(201, 180, 142, .24); }
+[data-el="shadow"] { --elc: var(--shadow); --tint: #211F2D; --glow: rgba(176, 140, 240, .30); }
+.el { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--surface-high); color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.el::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--elc, var(--accent)); }
+
+/* ------------------------------------------------------------ first screen: heroes on their dioramas */
+.hero { position: relative; min-height: 100vh; min-height: var(--svh, 100svh); display: flex; flex-direction: column; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(95% 46% at 50% 50%, var(--glow), rgba(15, 17, 21, 0) 100%); }
+.bar, .intro, .show, .act { position: relative; z-index: 1; }
+.bar { display: flex; align-items: center; justify-content: space-between; padding-top: calc(14px + env(safe-area-inset-top)); }
+.intro { text-align: center; padding: 14px var(--pad) 0; }
+.title { font-size: clamp(46px, 14vw, 96px); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
+.tag { color: var(--muted); font-size: 16px; margin-top: 10px; }
+.show { flex: 1; display: flex; flex-direction: column; align-items: center; min-height: 0; padding-top: 18px; }
+/* the diorama stands on a flat card of its element's tint; its canvas paints the same colour */
+.card { position: relative; flex: 1; width: calc(100% - 2 * var(--pad)); max-width: 560px; min-height: 290px; max-height: 470px; border-radius: 28px;
+  overflow: hidden; background-color: var(--tint); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .05); transition: background-color .4s var(--ease); }
+/* a little larger than the card: the kit frames the diorama loosely, the card crops the margin */
+.dio { position: absolute; inset: -2.5% -1.5%; background: center / contain no-repeat; touch-action: pan-y; cursor: grab; -webkit-tap-highlight-color: transparent; }
+.dio .layer { position: absolute; inset: 0; opacity: 0; transform: scale(.94); transition: opacity .45s var(--ease), transform .6s cubic-bezier(.34, 1.36, .64, 1); }
+.dio .layer.in { opacity: 1; transform: none; }
+.dio .layer.out { opacity: 0; transform: scale(.97); transition-duration: .26s; }
+/* room for a two-line description, so the card does not jump from hero to hero */
+.who { text-align: center; padding: 14px var(--pad) 0; min-height: 112px; }
+.who-name { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.who-line { color: var(--muted); font-size: 14px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.who.swap { animation: swap .42s var(--ease); }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } }
+.pager { display: flex; align-items: center; gap: 6px; padding: 6px 0 2px; }
+.nav { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nav:hover { color: var(--text); background: var(--surface); }
+.nav svg { width: 22px; height: 22px; }
+.dots { display: flex; gap: 2px; }
+.dot { width: 22px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); transition: width .2s var(--ease), background-color .2s; }
+.dot[aria-current="true"]::after { width: 18px; border-radius: 4px; background: var(--accent); }
+.act { padding: 10px var(--pad) calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.act .cta { width: 100%; max-width: 380px; }
+
+/* landscape screens from 800 px wide, and every screen from 1200 px: text left, heroes right */
+@media (min-aspect-ratio: 21/20) and (min-width: 800px), (min-width: 1200px) {
+  .hero { display: grid; grid-template-columns: minmax(340px, 1fr) 1.3fr; grid-template-rows: auto 1fr auto auto 1fr; column-gap: 48px; padding: 0 max(40px, calc((100vw - 1080px) / 2)); }  /* lines up with .wrap below */
+  .hero::before { background: radial-gradient(38% 50% at 67% 50%, var(--glow), rgba(15, 17, 21, 0) 100%); }
+  .bar { grid-column: 1 / -1; padding-left: 0; padding-right: 0; max-width: none; }
+  .intro { grid-column: 1; grid-row: 3; align-self: end; text-align: left; padding: 0; }
+  .title { font-size: clamp(64px, 7.4vw, 112px); }
+  .tag { font-size: 19px; max-width: 18em; }
+  .show { grid-column: 2; grid-row: 2 / 6; justify-content: center; padding: 8px 0 28px; }
+  .card { flex: none; width: 100%; max-width: 660px; height: min(64vh, 600px); max-height: none; }
+  .act { grid-column: 1; grid-row: 4; align-items: flex-start; text-align: left; padding: 32px 0 0; }
+  .act .cta { width: auto; }
+}
+
+/* ------------------------------------------------------------ sections */
+.h2 { font-size: clamp(28px, 7.4vw, 44px); font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 17px; line-height: 1.55; }
+
+.minis { padding-top: 72px; }
+.minis .lead { margin-top: 10px; max-width: 34em; }
+.hint { color: var(--text); }
+.hint-hover { display: none; }
+@media (hover: hover) and (pointer: fine) { .hint-touch { display: none; } .hint-hover { display: inline; } }
+.grid { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 600px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+@media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1100px) { .grid { grid-template-columns: repeat(6, 1fr); } }
+.mini button { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0 8px 14px; border: 0; border-radius: 18px; background: var(--surface);
+  text-align: center; cursor: pointer; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .2s var(--ease); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+/* the canvas paints --surface too, so the card stays flat */
+.mini-view { display: block; width: 100%; aspect-ratio: 1; margin-bottom: -8%; background: 0 0 / 1200% 100% no-repeat; background-position: calc(var(--i) * 100% / 11) 0; }
+.mini-name { position: relative; font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+/* element and role: over the top of the picture, shown on hover, focus or tap */
+.mini-meta { position: absolute; top: 10px; left: 8px; right: 8px; display: flex; gap: 6px; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; font-weight: 600; opacity: 0; transform: translateY(-4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.mini.is-open button { box-shadow: inset 0 0 0 2px var(--elc); }
+.mini.is-open .mini-meta, .mini button:focus-visible .mini-meta { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .mini button:hover { box-shadow: inset 0 0 0 2px var(--elc); }
+  .mini button:hover .mini-meta { opacity: 1; transform: none; }
+}
+
+.closer { text-align: center; padding: 84px var(--pad) 56px; }
+.closer .h2 { margin-bottom: 12px; }
+.closer .lead { max-width: 32em; margin: 0 auto 28px; }
+.closer .cta-note { margin-top: 14px; }
+.credit { color: var(--faint); font-size: 14px; margin-top: 36px; }
+
+.foot { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding: 22px 0 calc(22px + env(safe-area-inset-bottom)); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; }
+.foot a { color: var(--muted); text-decoration: none; }
+.foot a:hover { color: var(--text); }
+
+/* scroll reveal (site.js adds .js to <html>, then .in as each block scrolls into view) */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* screenshots (?shot=1) and reduced motion: nothing slides or fades */
+.is-shot *, .is-shot *::before, .is-shot *::after, .is-reduced *, .is-reduced *::before, .is-reduced *::after { transition: none !important; animation: none !important; }
+.is-shot .reveal, .is-reduced .reveal { opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+
+/* without WebGL: still pictures (site.js sets the hero's; tools/shoot.js makes them) */
+.no-gl .mini-view { background-image: url(../img/minis.webp); }
+.no-gl .dio { cursor: default; }
+.no-gl .card { transition: none; }
+.no-gl .hint { display: none; }

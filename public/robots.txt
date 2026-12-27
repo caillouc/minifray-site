@@ -1,0 +1,3 @@
+# The whole site may be indexed.
+User-agent: *
+Allow: /

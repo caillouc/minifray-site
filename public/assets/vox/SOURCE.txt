@@ -1,0 +1,10 @@
+Synced by tools/sync_vox.sh on 2026-12-27 22:42 UTC
+from the game repo's design/roster/vox/ (models: core v2 v3 env)
+game commit: none (no commits yet)
+
+sha256 of the copies:
+fa41704dd1701beb5442769bd19cc2e9feb4d1ecc5533a5eed5a07b1d6badc69  assets/vox/vox.js
+87ed2da7eba15cc31adaa9122f396fdc631e71fa4a217f32d5477336b49dc4e8  assets/vox/models/core.js
+dab1c4de104166f8508e6a600285821c6e83390da20699ff1d5184302d22fc13  assets/vox/models/env.js
+309aefcdc94c8afa8ea3956a8a35a5d10071ece58c7bfda05f96ecf17f00fa1a  assets/vox/models/v2.js
+c9b8909db274d16382e5a3845f03ca9aa8a7a996138eb604671666f348579166  assets/vox/models/v3.js

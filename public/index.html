@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minifray · Voxel heroes and minis · Closed beta</title>
+<meta name="description" content="Minifray is an original voxel auto-battler for iOS and Android. Meet its heroes and minis, and join the closed beta on Discord.">
+<meta name="theme-color" content="#0F1115">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Link previews (Discord, messages…). Caddy writes the site's domain in place of {{.Host}}
+     when it serves this page (deploy/Caddyfile, "templates"): no domain is stored in this repo. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Minifray">
+<meta property="og:title" content="Minifray · Voxel heroes and minis">
+<meta property="og:description" content="An original voxel auto-battler for iOS and Android. Closed beta: join us on Discord.">
+<meta property="og:url" content="https://{{.Host}}/">
+<meta property="og:image" content="https://{{.Host}}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A voxel hero on its little diorama, four voxel minis and the Minifray name.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/css/site.css">
+<!-- Without JavaScript: still pictures (made by tools/shoot.js). Without WebGL, site.js shows them. -->
+<noscript><style>
+  .dio { background-image: url(assets/img/heroes/ursa.webp); }
+  .mini-view { background-image: url(assets/img/minis.webp); }
+  .pager, .hint { display: none; }
+  .mini-meta { opacity: 1; transform: none; }
+</style></noscript>
+<script defer src="config.js"></script>
+<script defer src="assets/vox/vox.js"></script>
+<script defer src="assets/vox/models/core.js"></script>
+<script defer src="assets/vox/models/v2.js"></script>
+<script defer src="assets/vox/models/v3.js"></script>
+<script defer src="assets/vox/models/env.js"></script>
+<script defer src="assets/js/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top" data-el="fire">
+  <div class="bar wrap">
+    <a class="brand" href="#top"><img src="assets/img/icon-96.png" width="32" height="32" alt="">Minifray</a>
+    <span class="chip"><i></i>Closed beta</span>
+  </div>
+  <div class="intro">
+    <h1 class="title">Minifray</h1>
+    <p class="tag">A pocket-sized voxel auto-battler.</p>
+  </div>
+  <div class="show">
+    <div class="card">
+      <div class="dio" id="dio" role="img" aria-label="A voxel hero on its little diorama. The heroes take turns."></div>
+    </div>
+    <div class="who" aria-live="polite">
+      <p class="who-name" id="whoName">Ursa the Chieftain</p>
+      <p class="who-line"><span class="el" id="whoEl">Fire</span><span id="whoText">Flaming axe, and a whirlwind of fire for a Super.</span></p>
+    </div>
+    <div class="pager" role="group" aria-label="Heroes">
+      <button class="nav prev" type="button" aria-label="Previous hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="dots" id="dots"></div>
+      <button class="nav next" type="button" aria-label="Next hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="act">
+    <a class="cta" data-discord href="https://discord.com/">Join the closed beta on Discord<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="cta-note">iOS and Android · ask for access on our Discord server</p>
+  </div>
+</header>
+
+<main id="main">
+  <section class="minis wrap" aria-labelledby="minisTitle">
+    <h2 class="h2 reveal" id="minisTitle">Meet the minis</h2>
+    <p class="lead reveal">Thirty minis across six elements make up your squads. Here are a few of them.
+      <span class="hint"><span class="hint-touch">Tap one to see it attack.</span><span class="hint-hover">Hover one to see it attack.</span></span></p>
+    <ul class="grid" id="minis">
+      <li class="mini" data-id="ember_imp" data-el="fire" style="--i:0"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Ember Imp</span><span class="mini-meta"><span class="el">Fire</span>Caster</span></button></li>
+      <li class="mini" data-id="yeti_cub" data-el="frost" style="--i:1"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Yeti Cub</span><span class="mini-meta"><span class="el">Frost</span>Tank</span></button></li>
+      <li class="mini" data-id="kite_kid" data-el="storm" style="--i:2"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Kite Kid</span><span class="mini-meta"><span class="el">Storm</span>Ranger</span></button></li>
+      <li class="mini" data-id="mushroom_sage" data-el="nature" style="--i:3"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Mushroom Sage</span><span class="mini-meta"><span class="el">Nature</span>Caster</span></button></li>
+      <li class="mini" data-id="ram_brute" data-el="stone" style="--i:4"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Ram Brute</span><span class="mini-meta"><span class="el">Stone</span>Tank</span></button></li>
+      <li class="mini" data-id="star_seer" data-el="shadow" style="--i:5"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Star Seer</span><span class="mini-meta"><span class="el">Shadow</span>Caster</span></button></li>
+      <li class="mini" data-id="cinder_smith" data-el="fire" style="--i:6"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Cinder Smith</span><span class="mini-meta"><span class="el">Fire</span>Tank</span></button></li>
+      <li class="mini" data-id="ice_fisher" data-el="frost" style="--i:7"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Ice Fisher</span><span class="mini-meta"><span class="el">Frost</span>Ranger</span></button></li>
+      <li class="mini" data-id="storm_leaper" data-el="storm" style="--i:8"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Storm Leaper</span><span class="mini-meta"><span class="el">Storm</span>Fighter</span></button></li>
+      <li class="mini" data-id="vine_stalker" data-el="nature" style="--i:9"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Vine Stalker</span><span class="mini-meta"><span class="el">Nature</span>Fighter</span></button></li>
+      <li class="mini" data-id="stone_mason" data-el="stone" style="--i:10"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Stone Mason</span><span class="mini-meta"><span class="el">Stone</span>Support</span></button></li>
+      <li class="mini" data-id="lantern_ghost" data-el="shadow" style="--i:11"><button type="button"><span class="mini-view" aria-hidden="true"></span><span class="mini-name">Lantern Ghost</span><span class="mini-meta"><span class="el">Shadow</span>Support</span></button></li>
+    </ul>
+  </section>
+
+  <section class="closer wrap" aria-labelledby="joinTitle">
+    <h2 class="h2 reveal" id="joinTitle">A hero, five minis, one board</h2>
+    <p class="lead reveal">Recruit your minis and level them up with elixir between rounds, pick an upgrade at every level, place them, then let the fight play out. Play 1v1 on the trophy road, team up in 2v2, or practise offline against bots.</p>
+    <a class="cta reveal" data-discord href="https://discord.com/">Join the closed beta on Discord<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="cta-note reveal">The closed beta opens to a few players at a time.</p>
+    <p class="credit reveal">Inspired by Clash Mini.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Minifray is an independent, original game, not affiliated with or endorsed by Supercell.</p>
+    <a data-discord href="https://discord.com/">Discord</a>
+  </div>
+</footer>
+</body>
+</html>

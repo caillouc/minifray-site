@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>Minifray · link preview (1200x630)</title>
+<!-- The link-preview image public/og.jpg is a screenshot of this page: node tools/shoot.js --only og
+     (tools/shoot.js serves it as /_og.html next to public/, hence the asset paths). -->
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script defer src="assets/vox/vox.js"></script>
+<script defer src="assets/vox/models/core.js"></script>
+<script defer src="assets/vox/models/v2.js"></script>
+<script defer src="assets/vox/models/v3.js"></script>
+<script defer src="assets/vox/models/env.js"></script>
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; background: radial-gradient(42% 62% at 74% 50%, rgba(240, 128, 64, .30), rgba(15, 17, 21, 0) 100%), var(--bg); }
+  .txt { position: absolute; left: 72px; top: 76px; width: 470px; display: flex; flex-direction: column; gap: 20px; }
+  .name { display: flex; align-items: center; gap: 18px; font: 800 66px/1 var(--font-display); letter-spacing: -.03em; }
+  .name img { width: 84px; height: 84px; border-radius: 20px; }
+  .line { font: 700 30px/1.2 var(--font-display); letter-spacing: -.015em; color: var(--muted); }
+  .pill { align-self: flex-start; display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: var(--accent); color: var(--on-accent); font: 700 21px/1 var(--font); }
+  .row { position: absolute; left: 72px; bottom: 64px; display: flex; gap: 12px; }
+  .row div { width: 104px; height: 104px; border-radius: 16px; background: var(--surface); overflow: hidden; }
+  .og.card { position: absolute; right: 64px; top: 50px; width: 560px; height: 530px; max-width: none; max-height: none; border-radius: 32px; }
+  .og .dio { inset: -3% -1.5%; }
+</style>
+</head>
+<body class="is-shot">
+<div class="txt">
+  <div class="name"><img src="assets/img/icon-192.png" alt="">Minifray</div>
+  <p class="line">Voxel heroes and minis,<br>a pocket-sized auto-battler.</p>
+  <span class="pill">Closed beta on Discord</span>
+</div>
+<div class="row og" id="row"><div data-id="ember_imp"></div><div data-id="yeti_cub"></div><div data-id="mushroom_sage"></div><div data-id="star_seer"></div></div>
+<div class="og card" data-el="fire"><div class="dio" id="dio"></div></div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var dio = document.getElementById('dio');
+  VOX.view(dio, 'ursa', { env: 'ember_camp', bg: getComputedStyle(dio).getPropertyValue('--tint').trim() });
+  var surf = getComputedStyle(document.documentElement).getPropertyValue('--surface').trim();
+  Array.prototype.forEach.call(document.querySelectorAll('#row div'), function (d, i) {
+    VOX.view(d, d.getAttribute('data-id'), { bg: surf, facing: .45 + (i % 2 ? -.2 : .15) });
+  });
+  window.MF_READY = true;
+});
+</script>
+</body>
+</html>

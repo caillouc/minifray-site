@@ -1,0 +1,10 @@
+# Minifray showcase site, a site of your edge Caddy in /opt/edge (README.md, "Deploy").
+# Install: replace <site-domain>, save as /opt/edge/caddy/sites/minifray-site.caddy, reload the edge
+# Caddy (the other sites keep running; a broken file is refused).
+
+<site-domain> {
+	import common
+
+	# minifray-site: the static container's name on the edge-minifray-site network (deploy/compose.yml).
+	reverse_proxy minifray-site:8080
+}
