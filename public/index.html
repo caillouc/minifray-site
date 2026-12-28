@@ -3,24 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Minifray · Voxel heroes and minis · Closed beta</title>
-<meta name="description" content="Minifray is an original voxel auto-battler for iOS and Android. Meet its heroes and minis, and join the closed beta on Discord.">
+<title>Minifray · an auto-battler inspired by Clash Mini (closed beta)</title>
+<meta name="description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.">
 <meta name="theme-color" content="#0F1115">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Link previews (Discord, messages…). Caddy writes the site's domain in place of {{.Host}}
-     when it serves this page (deploy/Caddyfile, "templates"): no domain is stored in this repo. -->
+<!-- Absolute addresses (canonical, link previews, structured data): Caddy writes the site's domain
+     in place of {{.Host}} when it serves this page (deploy/Caddyfile, "templates"), so no domain is
+     stored in this repo. -->
+<link rel="canonical" href="https://{{.Host}}/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Minifray">
-<meta property="og:title" content="Minifray · Voxel heroes and minis">
-<meta property="og:description" content="An original voxel auto-battler for iOS and Android. Closed beta: join us on Discord.">
+<meta property="og:title" content="Minifray · an auto-battler inspired by Clash Mini">
+<meta property="og:description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.">
 <meta property="og:url" content="https://{{.Host}}/">
 <meta property="og:image" content="https://{{.Host}}/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A voxel hero on its little diorama, four voxel minis and the Minifray name.">
+<meta property="og:image:alt" content="A hero on its little stage, four minis and the Minifray name.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minifray · an auto-battler inspired by Clash Mini">
+<meta name="twitter:description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.">
+<!-- For search engines: the game, and the questions at the bottom of the page (same text). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Minifray",
+  "description": "Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.",
+  "genre": "Auto battler",
+  "gamePlatform": ["iOS", "Android"],
+  "url": "https://{{.Host}}/",
+  "image": "https://{{.Host}}/og.jpg"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is Minifray Clash Mini?", "acceptedAnswer": { "@type": "Answer", "text": "No. Minifray is an independent, original game inspired by Clash Mini's board battles: a game like Clash Mini, with its own characters, rules and world. It is not made by or affiliated with Supercell." } },
+    { "@type": "Question", "name": "How do I join the beta?", "acceptedAnswer": { "@type": "Answer", "text": "Ask on our Discord server: the closed beta opens to a few players at a time." } },
+    { "@type": "Question", "name": "Which phones can play it?", "acceptedAnswer": { "@type": "Answer", "text": "iOS and Android." } }
+  ]
+}
+</script>
 <link rel="stylesheet" href="assets/css/site.css">
 <!-- Without JavaScript: still pictures (made by tools/shoot.js). Without WebGL, site.js shows them. -->
 <noscript><style>
@@ -47,11 +75,11 @@
   </div>
   <div class="intro">
     <h1 class="title">Minifray</h1>
-    <p class="tag">A pocket-sized voxel auto-battler.</p>
+    <p class="tag">A pocket-sized <span class="nw">auto-battler</span>, inspired by <span class="nw">Clash Mini</span>.</p>
   </div>
   <div class="show">
     <div class="card">
-      <div class="dio" id="dio" role="img" aria-label="A voxel hero on its little diorama. The heroes take turns."></div>
+      <div class="dio" id="dio" role="img" aria-label="A hero on its little stage. The heroes take turns."></div>
     </div>
     <div class="who" aria-live="polite">
       <p class="who-name" id="whoName">Ursa the Chieftain</p>
@@ -70,6 +98,14 @@
 </header>
 
 <main id="main">
+  <section class="missed wrap" aria-labelledby="missedTitle">
+    <div class="missed-card reveal">
+      <h2 class="h3" id="missedTitle">Missed Clash Mini?</h2>
+      <p>If you loved Clash Mini's quick board battles, Minifray is made for you: pick a hero, build a squad of minis, place them and watch the fight, with its own characters, rules and world.</p>
+      <a class="link" data-discord href="https://discord.com/">Join the closed beta on Discord →</a>
+    </div>
+  </section>
+
   <section class="minis wrap" aria-labelledby="minisTitle">
     <h2 class="h2 reveal" id="minisTitle">Meet the minis</h2>
     <p class="lead reveal">Thirty minis across six elements make up your squads. Here are a few of them.
@@ -95,13 +131,29 @@
     <p class="lead reveal">Recruit your minis and level them up with elixir between rounds, pick an upgrade at every level, place them, then let the fight play out. Play 1v1 on the trophy road, team up in 2v2, or practise offline against bots.</p>
     <a class="cta reveal" data-discord href="https://discord.com/">Join the closed beta on Discord<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <p class="cta-note reveal">The closed beta opens to a few players at a time.</p>
-    <p class="credit reveal">Inspired by Clash Mini.</p>
+  </section>
+
+  <section class="faq wrap" aria-labelledby="faqTitle">
+    <h2 class="h3 reveal" id="faqTitle">Questions</h2>
+    <div class="qa reveal">
+      <h3>Is Minifray Clash Mini?</h3>
+      <p>No. Minifray is an independent, original game inspired by Clash Mini's board battles: a game like Clash Mini, with its own characters, rules and world. It is not made by or affiliated with Supercell.</p>
+    </div>
+    <div class="qa reveal">
+      <h3>How do I join the beta?</h3>
+      <p>Ask on our Discord server: the closed beta opens to a few players at a time.</p>
+      <a class="cta-2" data-discord href="https://discord.com/">Join the Discord server</a>
+    </div>
+    <div class="qa reveal">
+      <h3>Which phones can play it?</h3>
+      <p>iOS and Android.</p>
+    </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <p>Minifray is an independent, original game, not affiliated with or endorsed by Supercell.</p>
+    <p>Minifray is an independent, original game. It is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. Clash Mini is a trademark of Supercell Oy.</p>
     <a data-discord href="https://discord.com/">Discord</a>
   </div>
 </footer>

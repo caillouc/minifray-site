@@ -11,8 +11,8 @@
 	root * /srv
 	encode zstd gzip
 
-	# Link previews need absolute addresses: in index.html, {{.Host}} becomes the domain the page
-	# was asked for, so the repo stores no domain.
+	# Absolute addresses (canonical, link previews, structured data): in index.html, {{.Host}}
+	# becomes the domain the page was asked for, so the repo stores no domain.
 	@page path / /index.html
 	templates @page
 

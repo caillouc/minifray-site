@@ -1,15 +1,18 @@
 # Minifray: the showcase website
 
-**Minifray** is an original mobile auto-battler for Android and iOS, in a voxel style. You pick a
+**Minifray** is an original mobile auto-battler for Android and iOS. You pick a
 hero, build a squad of minis around it, place them on a small board and watch the fight play out.
 The game is in **closed beta**: players ask for access on its Discord server.
 
 Minifray is inspired by Clash Mini. It is an independent, original game (its own characters, art
-and code), not affiliated with or endorsed by Supercell.
+and code). It is not affiliated with, endorsed, sponsored, or specifically approved by Supercell,
+and Supercell is not responsible for it. Clash Mini is a trademark of Supercell Oy. The site names
+Clash Mini only as the inspiration, in plain text: no Supercell logo, font, art or characters, and
+never as a sequel or an official game.
 
 This repository is the game's **showcase website**: a single page with the heroes on their little
-dioramas, a few of the minis, a few lines about the game and one button, *Join the closed beta on
-Discord*. The characters are drawn live in the browser by the game's own voxel kit (WebGL2). The
+dioramas, a short note for players who miss Clash Mini, a few of the minis, a few lines about the
+game, three questions and one button, *Join the closed beta on Discord*. The characters are drawn live in the browser by the game's own voxel kit (WebGL2). The
 site is a plain static folder: no framework, no build step, no cookies, no trackers, no external
 fonts or CDNs.
 
@@ -65,6 +68,10 @@ Expire after: Never).
   the hero's environment). Every 6.6 seconds the next one fades in, plays its Super, then an
   attack. Arrows, dots and a horizontal swipe change heroes; the card and the glow take the hero's
   element colour.
+- **Clash Mini**: named as the inspiration under the title, in the "Missed Clash Mini?" note, in
+  the questions and in the page's title and description (what search engines and link previews
+  show). The questions are repeated in the head as schema.org `FAQPage` data, and the game as
+  `VideoGame` data; keep both in step with the visible text.
 - **Minis**: twelve of the thirty, two per element, each turning on its own card. Hover (mouse) or
   tap (touch) shows its element and role and plays its attack.
 - **Light**: the kit draws only what is on screen, in one shared WebGL context, with a time budget
@@ -110,6 +117,12 @@ node tools/weigh.js
 It needs Node.js, a Chromium-based browser (Brave by default: `--browser PATH` or `MF_BROWSER` for
 another) and `playwright-core` (`MF_PLAYWRIGHT=/path/to/playwright-core`). The options are listed
 at the top of the file.
+
+## Store listings
+
+Apple and Google forbid other apps' names in a store listing's title, subtitle and keywords (and
+treat them as keyword spam in the description). Keep "Clash Mini" out of the App Store and Google
+Play metadata: mention it only on this website and on Discord.
 
 ## Deploy
 
