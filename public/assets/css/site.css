@@ -140,16 +140,6 @@ button { font: inherit; color: inherit; }
 .link { color: var(--accent); text-decoration: none; font-weight: 650; }
 .link:hover { text-decoration: underline; }
 
-/* questions */
-.faq { padding-bottom: 64px; max-width: 760px; }
-.faq .h3 { margin-bottom: 8px; }
-.qa { border-top: 1px solid var(--line); padding: 18px 0; }
-.qa h3 { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
-.qa p { color: var(--muted); font-size: 15px; line-height: 1.55; margin-top: 6px; }
-.cta-2 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-top: 12px; border-radius: 12px; background: var(--surface-high);
-  color: var(--text); font-weight: 650; font-size: 15px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.cta-2:hover { background: var(--line); }
-
 .foot { border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; padding: 22px 0 calc(22px + env(safe-area-inset-bottom)); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; }
 .foot a { color: var(--muted); text-decoration: none; }

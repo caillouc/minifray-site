@@ -12,7 +12,7 @@ never as a sequel or an official game.
 
 This repository is the game's **showcase website**: a single page with the heroes on their little
 dioramas, a short note for players who miss Clash Mini, a few of the minis, a few lines about the
-game, three questions and one button, *Join the closed beta on Discord*. The characters are drawn live in the browser by the game's own voxel kit (WebGL2). The
+game and one button, *Join the closed beta on Discord*. The characters are drawn live in the browser by the game's own voxel kit (WebGL2). The
 site is a plain static folder: no framework, no build step, no cookies, no trackers, no external
 fonts or CDNs.
 
@@ -68,10 +68,9 @@ Expire after: Never).
   the hero's environment). Every 6.6 seconds the next one fades in, plays its Super, then an
   attack. Arrows, dots and a horizontal swipe change heroes; the card and the glow take the hero's
   element colour.
-- **Clash Mini**: named as the inspiration under the title, in the "Missed Clash Mini?" note, in
-  the questions and in the page's title and description (what search engines and link previews
-  show). The questions are repeated in the head as schema.org `FAQPage` data, and the game as
-  `VideoGame` data; keep both in step with the visible text.
+- **Clash Mini**: named as the inspiration under the title, in the "Missed Clash Mini?" note and in
+  the page's title and description (what search engines and link previews show). The head also
+  describes the game as schema.org `VideoGame` data; keep it in step with the visible text.
 - **Minis**: twelve of the thirty, two per element, each turning on its own card. Hover (mouse) or
   tap (touch) shows its element and role and plays its attack.
 - **Light**: the kit draws only what is on screen, in one shared WebGL context, with a time budget
