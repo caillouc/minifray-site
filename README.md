@@ -171,8 +171,9 @@ sudo install -d -o <user> -g <user> /opt/minifray-site
 # (computer) the container's files and the edge site file
 scp deploy/compose.yml deploy/Caddyfile deploy/minifray-site.caddy <user>@<server>:/opt/minifray-site/
 # (computer) the site itself (-a keeps dates and permissions, -z compresses on the way, --delete
-# removes files deleted here, the trailing slashes copy the folder's contents)
-rsync -az --delete --exclude .DS_Store public/ <user>@<server>:/opt/minifray-site/public/
+# removes files deleted here except beta/, whose files live on the server only, the trailing slashes
+# copy the folder's contents)
+rsync -az --delete --exclude .DS_Store --exclude /beta/ public/ <user>@<server>:/opt/minifray-site/public/
 ```
 
 **3. The network.** In `/opt/edge/compose.yml`, add `edge-minifray-site` exactly like the
@@ -235,7 +236,7 @@ curl -s https://<site-domain>/ | grep og:image
 
 ```sh
 # (computer) sends what changed in public/; live at once, no restart
-rsync -az --delete --exclude .DS_Store public/ <user>@<server>:/opt/minifray-site/public/
+rsync -az --delete --exclude .DS_Store --exclude /beta/ public/ <user>@<server>:/opt/minifray-site/public/
 ```
 
 The page, scripts and styles are revalidated on every visit, so visitors get the new version on

@@ -31,5 +31,16 @@
 	@pictures path *.webp *.jpg *.png
 	header @pictures Cache-Control "public, max-age=86400"
 
+	# Files for beta testers: sent to the server by hand, never in this repo or linked from the page.
+	# The type makes phones save an .apk as an Android app (not a zip); a new version keeps its name,
+	# so it is never served from a cache; search engines leave it out.
+	@beta path /beta/*
+	header @beta {
+		Cache-Control "no-cache"
+		X-Robots-Tag "noindex"
+	}
+	@apk path *.apk
+	header @apk Content-Type "application/vnd.android.package-archive"
+
 	file_server
 }

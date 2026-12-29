@@ -1,3 +1,5 @@
 # work files of tools/shoot.js (ad-hoc shots, logs)
 screenshots/_work/
 .DS_Store
+# files for beta testers: on the server only
+public/beta/
