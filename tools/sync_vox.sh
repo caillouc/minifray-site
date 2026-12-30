@@ -13,8 +13,8 @@
 # Copied:
 #   design/roster/vox/vox.js          -> public/assets/vox/vox.js   (the kit, unmodified)
 #   design/roster/vox/models/<MODELS> -> public/assets/vox/models/  (characters; env.js = hero dioramas)
-#   design/icon/icon.png              -> public/assets/img/icon-*.png, public/apple-touch-icon.png (resized)
-#   design/icon/favicon.png           -> public/favicon.png
+#   app/tool/icons/masters/icon.png   -> public/favicon.png, public/apple-touch-icon.png,
+#                                        public/assets/img/icon-*.png (resized)
 set -eu
 
 # The model files index.html loads (the heroes are in core.js and v3.js, the twelve minis in core.js,
@@ -25,6 +25,7 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 GAME=${1:-"$HERE/../mini-clash"}
 GAME=$(cd "$GAME" && pwd)
 KIT="$GAME/design/roster/vox"
+ICON="$GAME/app/tool/icons/masters/icon.png"
 OUT="$HERE/public/assets/vox"
 IMG="$HERE/public/assets/img"
 
@@ -40,8 +41,7 @@ rm -f "$OUT"/models/*.js
 cp "$KIT/vox.js" "$OUT/vox.js"
 for m in $MODELS; do cp "$KIT/models/$m.js" "$OUT/models/"; done
 
-# 2. icons: favicon as is, the 1024 px icon resized (sips is built into macOS; ImageMagick
-#    works too)
+# 2. icons: the 1024 px one resized (sips is built into macOS; ImageMagick works too)
 resize() { # resize <size> <src> <dst>
   if command -v sips >/dev/null 2>&1; then
     sips -s format png -z "$1" "$1" "$2" --out "$3" >/dev/null
@@ -51,17 +51,17 @@ resize() { # resize <size> <src> <dst>
     echo "Neither sips nor ImageMagick found: copy and resize $2 by hand." >&2; return 1
   fi
 }
-cp "$GAME/design/icon/favicon.png" "$HERE/public/favicon.png"
-resize 180 "$GAME/design/icon/icon.png" "$HERE/public/apple-touch-icon.png"
-resize 96 "$GAME/design/icon/icon.png" "$IMG/icon-96.png"
-resize 192 "$GAME/design/icon/icon.png" "$IMG/icon-192.png"
+resize 64 "$ICON" "$HERE/public/favicon.png"
+resize 180 "$ICON" "$HERE/public/apple-touch-icon.png"
+resize 96 "$ICON" "$IMG/icon-96.png"
+resize 192 "$ICON" "$IMG/icon-192.png"
 
 # 3. provenance
 {
   echo "Synced by tools/sync_vox.sh on $(date -u '+%Y-%m-%d %H:%M UTC')"
   echo "from the game repo's design/roster/vox/ (models: $MODELS)"
   if git -C "$GAME" rev-parse --short HEAD >/dev/null 2>&1; then
-    echo "game commit $(git -C "$GAME" rev-parse --short HEAD)$(git -C "$GAME" diff --quiet -- design/roster/vox design/icon 2>/dev/null || echo ' (with uncommitted changes)')"
+    echo "game commit $(git -C "$GAME" rev-parse --short HEAD)$(git -C "$GAME" diff --quiet HEAD -- design/roster/vox/vox.js design/roster/vox/models app/tool/icons/masters 2>/dev/null || echo ' (with uncommitted changes)')"
   else
     echo "game commit: none (no commits yet)"
   fi

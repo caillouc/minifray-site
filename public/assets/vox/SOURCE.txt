@@ -1,6 +1,6 @@
-Synced by tools/sync_vox.sh on 2026-12-27 22:42 UTC
+Synced by tools/sync_vox.sh on 2026-12-30 01:12 UTC
 from the game repo's design/roster/vox/ (models: core v2 v3 env)
-game commit: none (no commits yet)
+game commit 437e602
 
 sha256 of the copies:
 fa41704dd1701beb5442769bd19cc2e9feb4d1ecc5533a5eed5a07b1d6badc69  assets/vox/vox.js
