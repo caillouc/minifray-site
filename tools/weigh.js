@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Page weight of the home page: every file public/index.html loads (scripts, styles, icons, images),
  * raw and gzip-compressed (about what Caddy's `encode zstd gzip` sends; zstd is a little smaller).
- * The still pictures are only downloaded without WebGL (or JavaScript), so they are listed apart.
+ * The battle video is only downloaded once it is on screen, and the still pictures only without WebGL
+ * (or JavaScript), so they are listed apart.
  *
  *   node tools/weigh.js */
 'use strict';
@@ -16,6 +17,7 @@ const refs = new Set();
 for (const m of body.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)) refs.add(m[1]);
 for (const m of body.matchAll(/<link[^>]*rel="(?:stylesheet|icon)"[^>]*href="([^"]+)"/g)) refs.add(m[1]);
 for (const m of body.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)) refs.add(m[1]);
+for (const m of body.matchAll(/<video[^>]*\sposter="([^"]+)"/g)) refs.add(m[1]);
 const rows = [['index.html', fs.readFileSync(page)]];
 for (const r of refs) {
   if (/^(https?:)?\/\//.test(r)) { console.log('external reference: ' + r); continue; }
@@ -31,6 +33,12 @@ for (const [name, buf] of rows) {
   console.log(kb(buf.length) + kb(z) + '  ' + name);
 }
 console.log(kb(raw) + kb(gz) + '  total (' + rows.length + ' files)');
+
+console.log('\nonly once the video is on screen:');
+for (const m of body.matchAll(/<source[^>]*\ssrc="([^"]+)"/g)) {
+  const f = path.join(PUB, m[1]);
+  console.log(fs.existsSync(f) ? kb(fs.statSync(f).size) + '           ' + m[1] : 'missing: ' + m[1]);
+}
 
 console.log('\nonly without WebGL or JavaScript:');
 const still = [path.join(PUB, 'assets/img/minis.webp')].concat(

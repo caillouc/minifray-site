@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Minifray · an auto-battler inspired by Clash Mini (closed beta)</title>
-<meta name="description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.">
+<title>Minifray · an auto-battler inspired by Clash Mini (open beta)</title>
+<meta name="description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Free open beta on iPhone and Android.">
 <meta name="theme-color" content="#0F1115">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Minifray">
 <meta property="og:title" content="Minifray · an auto-battler inspired by Clash Mini">
-<meta property="og:description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.">
+<meta property="og:description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Free open beta on iPhone and Android.">
 <meta property="og:url" content="https://{{.Host}}/">
 <meta property="og:image" content="https://{{.Host}}/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -24,14 +24,14 @@
 <meta property="og:image:alt" content="A hero on its little stage, four minis and the Minifray name.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Minifray · an auto-battler inspired by Clash Mini">
-<meta name="twitter:description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.">
+<meta name="twitter:description" content="Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Free open beta on iPhone and Android.">
 <!-- For search engines: the game. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "VideoGame",
   "name": "Minifray",
-  "description": "Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Closed beta on Discord.",
+  "description": "Miss Clash Mini? Minifray is an original auto-battler inspired by it: pick a hero, build a squad of minis, place them and watch the fight. Free open beta on iPhone and Android.",
   "genre": "Auto battler",
   "gamePlatform": ["iOS", "Android"],
   "url": "https://{{.Host}}/",
@@ -60,7 +60,7 @@
 <header class="hero" id="top" data-el="fire">
   <div class="bar wrap">
     <a class="brand" href="#top"><img src="assets/img/icon-96.png" width="32" height="32" alt="">Minifray</a>
-    <span class="chip"><i></i>Closed beta</span>
+    <span class="chip"><i></i>Open beta</span>
   </div>
   <div class="intro">
     <h1 class="title">Minifray</h1>
@@ -72,7 +72,7 @@
     </div>
     <div class="who" aria-live="polite">
       <p class="who-name" id="whoName">Ursa the Chieftain</p>
-      <p class="who-line"><span class="el" id="whoEl">Fire</span><span id="whoText">Flaming axe, and a whirlwind of fire for a Super.</span></p>
+      <p class="who-line"><span class="el" id="whoEl">Fire</span><span id="whoText">A flaming axe, and a roar that makes allies hit harder.</span></p>
     </div>
     <div class="pager" role="group" aria-label="Heroes">
       <button class="nav prev" type="button" aria-label="Previous hero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -81,17 +81,38 @@
     </div>
   </div>
   <div class="act">
-    <a class="cta" data-discord href="https://discord.com/">Join the closed beta on Discord<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="cta-note">iOS and Android · ask for access on our Discord server</p>
+    <div class="buttons">
+      <a class="cta" data-link="testflight" href="https://testflight.apple.com/">Play now on iPhone<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="cta cta-quiet" data-link="android" href="/beta/minifray-e8bf7489.apk">Download for Android</a>
+    </div>
+    <p class="cta-note">Free. On iPhone it opens in TestFlight. On Android, open the file to install it.</p>
   </div>
 </header>
 
 <main id="main">
+  <section class="watch wrap" aria-labelledby="watchTitle">
+    <!-- The controls are for browsers without JavaScript: site.js plays it while it is on screen. -->
+    <div class="film reveal">
+      <video id="film" muted loop playsinline controls preload="none" width="720" height="1040" poster="assets/video/battle.jpg" aria-label="A battle on the board: the minis charge, throw and cast all at once, then fight.">
+        <source src="assets/video/battle.mp4" type="video/mp4">
+      </video>
+      <button class="film-toggle" id="filmToggle" type="button" aria-label="Pause the video" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+    </div>
+    <div class="steps reveal">
+      <h2 class="h2" id="watchTitle">Buy, place, watch</h2>
+      <ol>
+        <li><b>Buy minis.</b> Each round gives you elixir for new minis and upgrades.</li>
+        <li><b>Place them.</b> Where they stand decides who they hit.</li>
+        <li><b>Watch the clash.</b> Everyone attacks at once, then they fight on their own. First to three rounds wins.</li>
+      </ol>
+    </div>
+  </section>
+
   <section class="missed wrap" aria-labelledby="missedTitle">
     <div class="missed-card reveal">
       <h2 class="h3" id="missedTitle">Missed Clash Mini?</h2>
       <p>If you loved Clash Mini's quick board battles, Minifray is made for you: pick a hero, build a squad of minis, place them and watch the fight, with its own characters, rules and world.</p>
-      <a class="link" data-discord href="https://discord.com/">Join the closed beta on Discord →</a>
+      <a class="link" data-link="discord" href="https://discord.com/">Meet the other players on Discord →</a>
     </div>
   </section>
 
@@ -117,16 +138,19 @@
 
   <section class="closer wrap" aria-labelledby="joinTitle">
     <h2 class="h2 reveal" id="joinTitle">A hero, five minis, one board</h2>
-    <p class="lead reveal">Recruit your minis and level them up with elixir between rounds, pick an upgrade at every level, place them, then let the fight play out. Play 1v1 on the trophy road, team up in 2v2, or practise offline against bots.</p>
-    <a class="cta reveal" data-discord href="https://discord.com/">Join the closed beta on Discord<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <p class="cta-note reveal">The closed beta opens to a few players at a time. Any question? Ask on Discord.</p>
+    <p class="lead reveal">Find new minis and heroes in chests, in the shop and on the trophy road, and level them up to open new upgrades. Play 1v1, team up in 2v2, or practise against a bot when you are offline.</p>
+    <div class="buttons reveal">
+      <a class="cta" data-link="testflight" href="https://testflight.apple.com/">Play now on iPhone<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="cta cta-quiet" data-link="android" href="/beta/minifray-e8bf7489.apk">Download for Android</a>
+    </div>
+    <p class="cta-note reveal">It's an early version: it changes every week, and your feedback on <a data-link="discord" href="https://discord.com/">Discord</a> shapes it.</p>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
     <p>Minifray is an independent, original game. It is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. Clash Mini is a trademark of Supercell Oy.</p>
-    <a data-discord href="https://discord.com/">Discord</a>
+    <a data-link="discord" href="https://discord.com/">Discord</a>
   </div>
 </footer>
 </body>

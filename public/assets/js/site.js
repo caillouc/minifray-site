@@ -1,20 +1,20 @@
-/* Minifray site: the heroes carousel, the minis grid, the Discord buttons.
+/* Minifray site: the heroes carousel, the battle video, the minis grid, the iPhone, Android and Discord links.
    The characters are drawn live by the game's voxel kit (assets/vox/vox.js, VOX.view): each hero on
    its diorama (an "environment" view), each mini on a turntable. Without WebGL, still pictures
    instead (assets/img/heroes/<id>.webp and assets/img/minis.webp, made by tools/shoot.js).
-   Reduced motion: no turning, no automatic attacks, no automatic hero change.
+   Reduced motion: no turning, no automatic attacks, no automatic hero change, no automatic video.
    Hooks for tools/shoot.js (with ?shot=1): MF_READY, MF_SHOW(i), MF_PLAY(action), MF_HERO_CANVAS(). */
 (function () {
   'use strict';
   var HEROES = [
-    { id: 'ursa', env: 'ember_camp', name: 'Ursa the Chieftain', el: 'fire', line: 'Flaming axe, and a whirlwind of fire for a Super.' },
+    { id: 'ursa', env: 'ember_camp', name: 'Ursa the Chieftain', el: 'fire', line: 'A flaming axe, and a roar that makes allies hit harder.' },
     { id: 'sabre', env: 'frost_ledge', name: 'Sabre the Blademaster', el: 'frost', line: 'Twin frost blades and a spinning ring of ice.' },
-    { id: 'talon', env: 'storm_hill', name: 'Talon the Ranger', el: 'storm', line: 'Lightning arrows, and a hawk that dives on cue.' },
-    { id: 'pipa', env: 'bog_pond', name: 'Pipa the Bogsage', el: 'nature', line: 'A frog on a staff that spits slime and leaps.' },
-    { id: 'bastion', env: 'rampart_ruin', name: 'Bastion the Ironhorn', el: 'stone', line: 'Tower shield, amber visor, a slam that shakes the ground.' },
+    { id: 'talon', env: 'storm_hill', name: 'Talon the Ranger', el: 'storm', line: 'Lightning arrows that hit three enemies at once.' },
+    { id: 'pipa', env: 'bog_pond', name: 'Pipa the Bogsage', el: 'nature', line: 'A frog on a staff, and a heal for the allies nearby.' },
+    { id: 'bastion', env: 'rampart_ruin', name: 'Bastion the Ironhorn', el: 'stone', line: 'A tower shield, and protection for the allies nearby.' },
     { id: 'rascal', env: 'moonlit_alley', name: 'Rascal the Trickster', el: 'shadow', line: 'Vanishes in smoke, strikes in a burst of coins.' },
     { id: 'tilda', env: 'tinker_shop', name: 'Tilda the Tinker', el: 'storm', line: 'Deploys a clockwork turret that zaps away.' },
-    { id: 'bramble_knight', env: 'knight_glade', name: 'Bramble the Forest Knight', el: 'nature', line: 'Leaf plume, glowing eyes, thorny vines on the Super.' }
+    { id: 'bramble_knight', env: 'knight_glade', name: 'Bramble the Forest Knight', el: 'nature', line: 'Glowing eyes, and thorns that hurt every attacker.' }
   ];
   var EL = { fire: 'Fire', frost: 'Frost', storm: 'Storm', nature: 'Nature', stone: 'Stone', shadow: 'Shadow' };
   // seconds: the next hero comes in (.26 s fade out, then in); its Super, its attack, the next hero
@@ -35,12 +35,37 @@
   function later(fn, ms) { return setTimeout(fn, ms); }
   var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1); };
 
-  /* ---------------------------------------------------------------- Discord buttons (config.js) */
-  function discord() {
-    var url = (window.MINIFRAY_CONFIG || {}).DISCORD_URL;
-    if (!url) return;
-    var links = document.querySelectorAll('a[data-discord]');
-    for (var i = 0; i < links.length; i++) { links[i].href = url; links[i].rel = 'noopener'; }
+  /* ---------------------------------------------------------------- iPhone, Android and Discord links (config.js) */
+  function links() {
+    var config = window.MINIFRAY_CONFIG || {}, urls = { testflight: config.TESTFLIGHT_URL, android: config.ANDROID_URL, discord: config.DISCORD_URL };
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-link]'), function (a) {
+      var url = urls[a.getAttribute('data-link')];
+      if (url) { a.href = url; a.rel = 'noopener'; }
+    });
+    // on an Android phone, its button comes first (site.css)
+    if (/Android/i.test(navigator.userAgent)) html.classList.add('is-android');
+  }
+
+  /* ---------------------------------------------------------------- the battle video: plays while on screen */
+  function film() {
+    var video = document.getElementById('film'), toggle = document.getElementById('filmToggle');
+    var stopped = REDUCED || SHOT, seen = false;  // stopped: by the visitor, or before they ask for it
+    video.controls = false; toggle.hidden = false;
+    function update() {
+      if (seen && !stopped && !document.hidden) { var p = video.play(); if (p) p.catch(function () { stopped = true; label(); }); }
+      else video.pause();
+      label();
+    }
+    function label() {
+      toggle.classList.toggle('is-stopped', stopped);
+      toggle.setAttribute('aria-label', stopped ? 'Play the video' : 'Pause the video');
+    }
+    function flip() { stopped = !stopped; seen = true; update(); }
+    toggle.addEventListener('click', flip);
+    video.addEventListener('click', flip);
+    document.addEventListener('visibilitychange', update);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; update(); }, { threshold: .35 }).observe(video);
+    label();
   }
 
   /* ---------------------------------------------------------------- sections fade in on scroll */
@@ -149,8 +174,8 @@
   }
 
   function init() {
-    discord(); reveal();
-    try { heroes(); minis(); } catch (e) { console.error('[site]', e); }
+    links(); reveal();
+    try { film(); heroes(); minis(); } catch (e) { console.error('[site]', e); }
     window.MF_READY = true;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

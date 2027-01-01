@@ -36,7 +36,7 @@ const PHONE = { width: 390, height: 844, dpr: 3, mobile: true }, DESK = { width:
 const WAIT = 2600;   // ms after the page is ready: SwiftShader needs a few frames for every view
 
 // ---------------------------------------------------------------- tiny static server: public/, and /_og.html
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.txt': 'text/plain' };
 function serve() {
   return new Promise(res => {
     const srv = http.createServer((req, rsp) => {

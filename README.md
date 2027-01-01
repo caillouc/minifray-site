@@ -2,7 +2,7 @@
 
 **Minifray** is an original mobile auto-battler for Android and iOS. You pick a
 hero, build a squad of minis around it, place them on a small board and watch the fight play out.
-The game is in **closed beta**: players ask for access on its Discord server.
+The game is in **open beta**, free: on iPhone through TestFlight, on Android as a file to download.
 
 Minifray is inspired by Clash Mini. It is an independent, original game (its own characters, art
 and code). It is not affiliated with, endorsed, sponsored, or specifically approved by Supercell,
@@ -11,8 +11,9 @@ Clash Mini only as the inspiration, in plain text: no Supercell logo, font, art 
 never as a sequel or an official game.
 
 This repository is the game's **showcase website**: a single page with the heroes on their little
-dioramas, a short note for players who miss Clash Mini, a few of the minis, a few lines about the
-game and one button, *Join the closed beta on Discord*. The characters are drawn live in the browser by the game's own voxel kit (WebGL2). The
+dioramas, a short battle video, a note for players who miss Clash Mini, a few of the minis and two
+buttons, *Play now on iPhone* (TestFlight) and *Download for Android*. The characters are
+drawn live in the browser by the game's own voxel kit (WebGL2). The
 site is a plain static folder: no framework, no build step, no cookies, no trackers, no external
 fonts or CDNs.
 
@@ -23,9 +24,10 @@ fonts or CDNs.
 ```
 public/                    the site, exactly as served (the web root)
   index.html               the page
-  config.js                DISCORD_URL: the invite link every Discord button uses
+  config.js                TESTFLIGHT_URL, ANDROID_URL and DISCORD_URL: the links every button uses
   assets/css/site.css      the look: colours, type, layout
-  assets/js/site.js        the heroes carousel, the minis grid, the Discord buttons
+  assets/js/site.js        the heroes carousel, the video, the minis grid, the buttons
+  assets/video/            the battle video (battle.mp4, no sound) and its first picture (battle.jpg)
   assets/vox/              the game's voxel kit and the model files the page uses (copied, never edited)
   assets/img/              icons; the still pictures shown without WebGL (heroes/, minis.webp)
   og.jpg                   the link-preview image (1200x630)
@@ -56,11 +58,17 @@ Then open <http://localhost:8000>. On a phone on the same Wi-Fi, open
 `http://<computer's address>:8000` (on a Mac, `ipconfig getifaddr en0` prints the address). A page
 opened straight from the file manager (`file://`) cannot load its scripts: use the server.
 
-## Set the Discord link
+## Set the links
 
-Put the server's invite link in `DISCORD_URL` in `public/config.js`. It is the only place: every
-button reads it. Use an invite that never expires (Discord: Invite people › Edit invite link ›
-Expire after: Never).
+They are in `public/config.js`: every button reads them.
+
+- `TESTFLIGHT_URL`: the public link of the iPhone beta (App Store Connect › TestFlight › the
+  testers' group › Public Link).
+- `DISCORD_URL`: an invite that never expires (Discord: Invite people › Edit invite link › Expire
+  after: Never).
+- `ANDROID_URL`: the Android app, `/beta/….apk` on the site's own server. The file is not in this
+  repository: the game's own deploy script uploads it, always under the same name. Without
+  JavaScript the buttons use the address written in `index.html`: change both together.
 
 ## How the page works
 
@@ -68,17 +76,20 @@ Expire after: Never).
   the hero's environment). Every 6.6 seconds the next one fades in, plays its Super, then an
   attack. Arrows, dots and a horizontal swipe change heroes; the card and the glow take the hero's
   element colour.
+- **Buttons**: iPhone first, Android second. On an Android phone, the other way round.
+- **Battle video**: a muted loop, downloaded and played only while it is on screen; a button stops
+  it. Replace `battle.mp4` (720x1040, under 2.5 MB) and `battle.jpg` together.
 - **Clash Mini**: named as the inspiration under the title, in the "Missed Clash Mini?" note and in
   the page's title and description (what search engines and link previews show). The head also
   describes the game as schema.org `VideoGame` data; keep it in step with the visible text.
 - **Minis**: twelve of the thirty, two per element, each turning on its own card. Hover (mouse) or
   tap (touch) shows its element and role and plays its attack.
 - **Light**: the kit draws only what is on screen, in one shared WebGL context, with a time budget
-  per frame. The whole page is about 130 KB compressed: the kit and four model files make 100 KB.
+  per frame. `node tools/weigh.js` prints the page's weight.
 - **Without WebGL** (or JavaScript), still pictures replace the live drawing; they are made by
   `tools/shoot.js`.
 - **Reduced motion** (the system setting): nothing turns, no automatic attacks, the heroes change
-  only on demand.
+  and the video plays only on demand.
 
 The heroes and their lines are listed at the top of `public/assets/js/site.js`; the minis are the
 `<li>` items in `public/index.html`.
